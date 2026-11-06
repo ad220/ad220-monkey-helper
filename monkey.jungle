@@ -1,1 +1,4 @@
 project.manifest = manifest.xml
+
+base.sourcePath = Helper.mc
+base.excludeAnnotations = timer_df

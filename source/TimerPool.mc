@@ -2,12 +2,14 @@ import Toybox.Lang;
 import Toybox.System;
 import Toybox.Timer;
 
-(:datafield :timerapp)
+module Helper {
+
+(:timer)
 module TimerPool {
 
 class Controller {
     
-    (:initialized :timerapp)
+    (:initialized :timer_app)
     private var timer as Timer.Timer;
 
     (:initialized)
@@ -21,13 +23,13 @@ class Controller {
         initTimer(periodInMs);
     }
 
-    (:inline :timerapp)
+    (:inline :timer_app)
     public function initTimer(periodInMs as Number) as Void {
         timer = new Timer.Timer();
         period = periodInMs;
     }
 
-    (:inline :datafield)
+    (:inline :timer_df)
     public function initTimer(periodInMs as Number) {
         period = 1000;
         isRunning = true;
@@ -64,22 +66,22 @@ class Controller {
         }
     }
 
-    (:inline :timerapp)
+    (:inline :timer_app)
     public function pause() as Void {
         timer.stop();
         isRunning = false;
     }
 
-    (:inline :datafield)
+    (:inline :timer_df)
     public function pause() as Void {}
 
-    (:inline :timerapp)
+    (:inline :timer_app)
     public function resume() as Void {
         timer.start(method(:triggerCallbacks), period, true);
         isRunning = true;
     }
 
-    (:inline :datafield)
+    (:inline :timer_df)
     public function resume() as Void {}
 
     public function getPeriod() as Number {
@@ -126,3 +128,5 @@ class Callback {
 }
 
 } // end of module TimerPool
+
+} // end of module Helper
