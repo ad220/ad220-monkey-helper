@@ -3,7 +3,8 @@
 Generic code I use in most of my ConnectIQ projects, featuring:
 - sort function compatible with older devices
 - timer controller class to workaround the 3 timer per app limit
-- UI helpers and screen size macro
+- UI helpers and screen size 
+- `buttons` and `touchscreen` annotations depending on the main user input for the device
 
 I'm not using a Monkey Barrel to wrap this because they don't work with exclude annotations and that sucks.
 

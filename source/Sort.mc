@@ -5,7 +5,7 @@ module Helper {
 (:sort)
 module Sort {
 
-    (:lt_api5)
+    (:not_api5)
     class NumericComparator {
 
         function compare(a as Object, b as Object) as Number {
@@ -15,7 +15,7 @@ module Sort {
         }
     }
 
-    (:lt_api5)
+    (:not_api5)
     function compatSort(array as Array, comp as Lang.Comparator?) as Void {
         if (comp == null) {
             comp = new NumericComparator();
@@ -36,7 +36,7 @@ module Sort {
         array.addAll(sortedArray);
     }
 
-    (:gt_api5 :inline)
+    (:api5 :inline)
     function compatSort(array as Array, comp as Lang.Comparator?) as Void {
         array.sort(comp);
     }
