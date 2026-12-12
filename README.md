@@ -13,10 +13,10 @@ I'm not using a Monkey Barrel to wrap this because they don't work with exclude 
 
 1. Add this repository as a submodule in your project. For example:
    ```bash
-   git submodule add https://github/ad220/ad220-monkey-helper libs/ad220-helper
+   git submodule add https://github.com/ad220/ad220-monkey-helper libs/ad220-helper
    ```
 
-2. Add `ad220-helper.jungle` in your compiler configuration's list of Jungle files. If you are using the VSCode extension, type `Ctrl+Shift+P` > "Open Workspace Settings" > search for "Monkey C: Jungle Files" > add the relative path (e.g. `monkey.jungle;libs/ad220-helper/ad220-helper`)
+2. Add `ad220-helper.jungle` in your compiler configuration's list of Jungle files. If you are using the VSCode extension, type `Ctrl+Shift+P` > "Open Workspace Settings" > search for "Monkey C: Jungle Files" > add the relative path (e.g. `monkey.jungle;libs/ad220-helper/ad220-helper.jungle`)
 
 3. In your project `monkey.jungle` file, set up the helper module. You can select which module from the helper you want to use or not in your project with excludeAnnotations. 
     - exclude `:sort` to remove the compatSort function
