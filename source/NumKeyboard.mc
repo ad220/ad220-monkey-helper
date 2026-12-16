@@ -41,7 +41,7 @@ class NumKeyboard extends WatchUi.View {
     }
 
     public function onUpdate(dc as Dc) as Void {
-        if (dc has :setAntiAlias) { dc.setAntiAlias(true); }
+        UI.enableAA(dc);
         dc.setColor(THEME_COLOR_TXT, THEME_COLOR_BG);
         View.onUpdate(dc);
     }

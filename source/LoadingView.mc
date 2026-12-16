@@ -58,7 +58,7 @@ class LoadingView extends WatchUi.View {
     }
 
     public function onUpdate(dc as Dc) as Void {
-        if (dc has :setAntiAlias) { dc.setAntiAlias(true); }
+        UI.enableAA(dc);
         View.onUpdate(dc);
 
         var progress = process.update();

@@ -23,6 +23,14 @@ module UI {
         return WatchUi.loadResource(Rez.Strings[rez]);
     }
 
+    (:inline :api5)
+    function enableAA(dc as Dc) as Void {
+        dc.setAntiAlias(true);
+    }
+
+    (:inline :not_api5)
+    function enableAA(dc as Dc) as Void {}
+
 }
 
 } // end of module Helper

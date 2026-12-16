@@ -25,10 +25,7 @@ class NotifView extends WatchUi.View {
     }
 
     function onUpdate(dc as Dc) as Void {
-        if (dc has :setAntiAlias) {
-            dc.setAntiAlias(true);
-        }
-
+        UI.enableAA(dc);
         View.onUpdate(dc);
 
         var accentColor = type == NOTIF_ERROR ? THEME_COLOR_ERROR : THEME_COLOR_BG;
