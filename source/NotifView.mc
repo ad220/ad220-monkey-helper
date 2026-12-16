@@ -41,7 +41,7 @@ class NotifView extends WatchUi.View {
         dc.fillCircle(Screen.WIDTH * 0.5, 0.25*Screen.HEIGHT, 0.08*Screen.WIDTH);
         
         dc.setColor(accentColor, Graphics.COLOR_WHITE);
-        dc.drawText(Screen.WIDTH * 0.5, 0.3*Screen.HEIGHT,
+        dc.drawText(Screen.WIDTH * 0.5, 0.25*Screen.HEIGHT,
             THEME_FONT_MEDIUM, textIcon, JTEXT_MID);
     }
 }
