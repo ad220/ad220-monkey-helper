@@ -18,7 +18,7 @@ class LoadingView extends WatchUi.View {
     private var title       as String or ResourceId or Null;
     private var callback    as Method(process as LoadingProcess) as Void;
 
-    (:initialized :not_api5)
+    (:initialized :not_sys6)
     private var timer       as TimerPool.Controller;
 
     public function initialize(
@@ -77,17 +77,17 @@ class LoadingView extends WatchUi.View {
         loop();
     }
 
-    (:inline :api5)
+    (:inline :sys6)
     function loop() as Void {
         requestUpdate();
     }
 
-    (:inline :not_api5)
+    (:inline :not_sys6)
     function loop() as Void {
         timer.start(new Method(WatchUi, :requestUpdate), 500, false);
     }
 
-    (:not_api5)
+    (:not_sys6)
     function setTimer(timer as TimerPool.Controller) as Void {
         self.timer = timer;
     }
