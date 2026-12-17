@@ -1,7 +1,11 @@
 import sys
 import glob
+import os
+import runpy
 
-from config import filter_cfg
+config_path = os.path.join(os.getcwd(), "config.py")
+if len(sys.argv) > 2: config_path = sys.argv[2]
+filter_cfg = runpy.run_path(config_path)["filter_cfg"]
 
 
 def sort_filter(filter):
