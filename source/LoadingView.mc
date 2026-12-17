@@ -51,8 +51,8 @@ class LoadingView extends WatchUi.View {
                 :color  => THEME_COLOR_TXT,
                 :locX   => 0.5 * Screen.WIDTH,
                 :locY   => 0.6 * Screen.HEIGHT,
-                :font   => Graphics.FONT_SMALL,
-                :justification => Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER,
+                :font   => THEME_FONT_MEDIUM,
+                :justification => JTEXT_MID,
             }));
         }
     }

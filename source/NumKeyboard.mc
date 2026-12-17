@@ -17,7 +17,7 @@ class NumKeyboard extends WatchUi.View {
         self.title = title;
     }
 
-    public function onLayout(dc as $.Toybox.Graphics.Dc) as Void {       
+    public function onLayout(dc as Dc) as Void {
         mLayout = [
             new Text({
                 :text           => title,
@@ -51,7 +51,7 @@ class NumKeyboardDlgt extends WatchUi.BehaviorDelegate {
     private var view        as NumKeyboard;
     private var callback    as Method(n as String) as Void;
     private var num         as String = "";
-    
+
     public function initialize(
         view as NumKeyboard,
         callback as Method(n as String) as Void
@@ -113,14 +113,14 @@ class NumKey extends WatchUi.Selectable {
             var off = 0.025*width;
             dc.fillRoundedRectangle(locX + off, locY + off,
                 width - 2*off, height - 2*off, 0.035 * Screen.HEIGHT);
-            dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_WHITE);
+            dc.setColor(THEME_COLOR_BG, THEME_COLOR_TXT);
         }
 
-        dc.drawText(0.5*width+locX, 0.5*height+locY, Graphics.FONT_SMALL, value,
-            Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        dc.drawText(0.5*width+locX, 0.5*height+locY, \
+            THEME_FONT_MEDIUM, value, JTEXT_MID);
 
         if (highlighted) {
-            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
+            dc.setColor(THEME_COLOR_TXT, THEME_COLOR_BG);
         }
     }
 
