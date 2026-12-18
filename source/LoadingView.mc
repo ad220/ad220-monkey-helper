@@ -36,21 +36,22 @@ class LoadingView extends WatchUi.View {
     }
 
     public function onLayout(dc as Dc) as Void {
-        var mLayout = [];
+        mLayout = [];
 
+        // the loading view icon should be 15% of screen size
         if (icon != null) {
             mLayout.add(new Bitmap({
                 :rezId  => icon,
-                :locX   => 0.4 * Screen.WIDTH,
-                :locY   => 0.3 * Screen.HEIGHT,
+                :locX   => 0.425 * Screen.WIDTH,
+                :locY   => 0.29 * Screen.HEIGHT,
             }));
         }
         if (title != null) {
             mLayout.add(new Text({
                 :text   => title,
                 :color  => THEME_COLOR_TXT,
-                :locX   => 0.5 * Screen.WIDTH,
-                :locY   => 0.6 * Screen.HEIGHT,
+                :locX   => 0.50 * Screen.WIDTH,
+                :locY   => 0.53 * Screen.HEIGHT,
                 :font   => THEME_FONT_MEDIUM,
                 :justification => JTEXT_MID,
             }));
