@@ -1,7 +1,9 @@
 import sys
 import glob
 import os
+import re
 import runpy
+from xml.sax.saxutils import escape
 
 config_path = os.path.join(os.getcwd(), "config.py")
 if len(sys.argv) > 2: config_path = sys.argv[2]
@@ -39,6 +41,25 @@ def filter_file(filename:str, translatable:bool):
     return {key: sort_filter(cfg[key]) for key in cfg}
 
 
+def update_fonts_files(rootpath:str, filters:dict):
+    for filename in glob.glob(f'{rootpath}/**/fonts.xml', recursive=True):
+        with open(filename, 'r', encoding="utf-8") as f:
+            content = f.read()
+
+        def update_font(match):
+            tag = match.group(0)
+            id_match = re.search(r'\bid="([^"]*)"', tag)
+            if not id_match or id_match.group(1) not in filters:
+                return tag
+            value = escape(sort_filter(filters[id_match.group(1)]), {'"': '&quot;'})
+            return re.sub(r'\bfilter="[^"]*"', f'filter="{value}"', tag)
+
+        updated = re.sub(r'<font\b[^>]*>', update_font, content)
+        with open(filename, 'w', encoding="utf-8") as f:
+            f.write(updated)
+        print(f"updated {filename}")
+
+
 def filter_all_files(rootpath:str):
     files = glob.glob(f'{rootpath}/**/strings.xml', recursive=True)
 
@@ -54,6 +75,8 @@ def filter_all_files(rootpath:str):
 
     print("global")
     for key in global_filter: disp_filter(global_filter[key], key)
+
+    update_fonts_files(rootpath, global_filter)
 
 
 if __name__ == '__main__':
